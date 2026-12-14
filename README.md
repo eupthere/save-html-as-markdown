@@ -18,7 +18,7 @@ A browser extension that saves any webpage as a clean Markdown file with YAML fr
 - **Smart extraction** — strips navigation, ads, and sidebars using [Defuddle](https://github.com/kepano/defuddle) to capture only the main content
 - **YAML frontmatter** — title, author, publish date, description, source URL, site name, and saved timestamp
 - **GFM support** — tables, strikethrough, and task lists via [turndown-plugin-gfm](https://github.com/mixmark-io/turndown-plugin-gfm)
-- **Image embedding** — optionally embed images as base64 data URLs for fully offline Markdown files
+- **Image handling** — keep original image links, embed images as base64 data URLs for fully offline Markdown files, save images into a per-article folder alongside the Markdown file, or bundle everything into a single ZIP archive
 - **Page preview** — popup shows title, author, domain, and word count before saving
 - **Cross-browser** — Chrome and Firefox
 
@@ -119,7 +119,8 @@ content.ts             Extracts page content via Defuddle
        v
 background.ts          Handles file download + image fetching
   lib/download-service.ts   Triggers browser download
-  lib/image-service.ts      Fetches and base64-encodes images (optional)
+  lib/image-service.ts      Embeds images as data URLs or downloads them
+                            into the output folder (optional)
 ```
 
 Services communicate between content script, background, and popup through [comctx](https://www.npmjs.com/package/comctx) proxies.
